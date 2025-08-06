@@ -10,7 +10,14 @@ def main():
     game_clock = pygame.time.Clock()
     dt = 0
 
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT /2)
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # actual Player class
+    Player.containers = (updatable, drawable)
+
+    # Player object
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     while True:
         for event in pygame.event.get():
@@ -18,8 +25,9 @@ def main():
                 return
 
         screen.fill("black")
-        player.update(dt)
-        player.draw(screen)
+        updatable.update(dt)
+        for thing in drawable:
+            thing.draw(screen)
         pygame.display.flip()
 
         delta_time_ms = game_clock.tick(60)
