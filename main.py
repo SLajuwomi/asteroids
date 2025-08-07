@@ -34,8 +34,13 @@ def main():
 
         screen.fill("black")
         updatable.update(dt)
+
         for asteroid in all_asteroids:
-            if asteroid.check_if_colliding(player):
+            for shot in all_shots:
+                if shot.is_colliding(asteroid):
+                    shot.kill()
+                    asteroid.kill()
+            if asteroid.is_colliding(player):
                 print("Game over!")
                 sys.exit()
 

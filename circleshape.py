@@ -22,7 +22,7 @@ class CircleShape(pygame.sprite.Sprite):
         # sub-classes must override
         pass
 
-    def check_if_colliding(self, CircleShape):
+    def is_colliding(self, CircleShape):
         distance_between = self.position.distance_to(CircleShape.position)
 
         if distance_between <= (self.radius + CircleShape.radius):
