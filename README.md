@@ -17,7 +17,7 @@ A simple implementation of the classic Asteroids arcade game, written in Python 
    git clone https://github.com/SLajuwomi/asteroids.git
    cd asteroids
    ```
-2. (Optional) Create and activate a virtual environment:
+2. Create and activate a virtual environment:
    ```sh
    python3 -m venv .venv
    source .venv/bin/activate
